@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abigail Murphy · Computer Engineering @ UMich</title>
+<meta name="description" content="Abigail Murphy — Computer Engineering senior at the University of Michigan interested in computer architecture, processor microarchitecture, and performance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23f7f7fb'/%3E%3Cpath fill='%235b6bd6' d='M2 1h4v1H2zM1 2h1v5H1zM6 2h1v5H6zM2 4h4v1H2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f7fa;
+    --ink:#16161d;
+    --muted:#5c5f6e;
+    --blue:#5b6bd6;      /* primary periwinkle */
+    --blue-soft:#a9b3ee; /* dither dots */
+    --blue-wash:#e6e9fb; /* bands */
+    --line:#dfe1ea;
+    --card:#ffffffcc;
+    --pixel:'Silkscreen', monospace;
+    --sans:'Space Grotesk', system-ui, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--paper);
+    line-height:1.6;min-height:100vh;overflow-x:hidden;
+    background-image:radial-gradient(#d9dcea 0.8px, transparent 0.8px);
+    background-size:22px 22px;
+  }
+  #dither{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:10;padding:18px 0;display:flex;justify-content:center}
+  nav{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;
+      box-shadow:0 6px 24px rgba(40,50,120,.07)}
+  nav a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;
+        display:flex;align-items:center;gap:7px;transition:background .2s,color .2s;white-space:nowrap}
+  nav a:hover{background:var(--blue-wash)}
+  nav a.active{background:var(--ink);color:#fff}
+  nav a svg{width:15px;height:15px}
+  .logo{position:absolute;left:28px;top:26px;font-family:var(--pixel);font-size:18px;color:var(--blue);text-decoration:none;letter-spacing:1px}
+
+  /* ---------- tabs ---------- */
+  .tab{display:none;animation:fade .45s ease}
+  .tab.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;min-height:calc(100vh - 110px);padding:20px 0 40px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--blue);background:var(--blue-wash);
+       padding:4px 10px;border-radius:4px;margin-bottom:22px}
+  .tag::before{content:"● ";color:#3fbf7f}
+  h1.type{font-family:var(--pixel);font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.1;color:var(--ink);min-height:1.15em}
+  h2.type{font-family:var(--sans);font-weight:700;font-size:clamp(22px,3vw,32px);color:var(--blue);margin-top:14px;min-height:1.3em}
+  .caret{display:inline-block;width:.08em;min-width:3px;height:.95em;background:currentColor;margin-left:4px;vertical-align:-0.08em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lede{margin-top:22px;max-width:520px;color:var(--muted);font-size:16.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+  .meta span{display:flex;align-items:center;gap:6px}
+  .meta svg{width:15px;height:15px;color:var(--blue)}
+  .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{font-family:var(--sans);font-weight:600;font-size:14px;padding:11px 18px;border-radius:8px;text-decoration:none;
+       display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer}
+  .btn svg{width:16px;height:16px}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--blue)}
+  .social{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);max-width:520px;font-size:14px;color:var(--muted)}
+  .social a{color:var(--ink);display:flex;transition:color .2s}
+  .social a:hover{color:var(--blue)}
+  .social svg{width:20px;height:20px}
+
+  /* photo */
+  .photo-zone{position:relative;justify-self:center;width:min(380px,100%)}
+  .frame{position:relative;background:#fff;padding:14px 14px 46px;border:1px solid var(--line);
+         box-shadow:0 18px 40px rgba(40,50,120,.12);transform:rotate(1.8deg);z-index:2}
+  .frame img,.frame .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--blue-wash)}
+  .frame .ph{display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-family:var(--pixel);color:var(--blue);font-size:44px}
+  .frame .ph small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .frame figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .corner{position:absolute;width:22px;height:22px;border-color:var(--blue);border-style:solid;z-index:3}
+  .c1{top:-8px;left:-8px;border-width:3px 0 0 3px}.c2{top:-8px;right:-8px;border-width:3px 3px 0 0}
+  .c3{bottom:-8px;left:-8px;border-width:0 0 3px 3px}.c4{bottom:-8px;right:-8px;border-width:0 3px 3px 0}
+  .pixel-block{position:absolute;z-index:1;image-rendering:pixelated}
+  .dot-ring{position:absolute;z-index:1;pointer-events:none}
+  .chip-label{position:absolute;z-index:3;font-family:var(--mono);font-size:11px;background:var(--ink);color:#fff;padding:4px 8px;border-radius:3px}
+
+  /* ---------- sections ---------- */
+  .band{margin:10px 0 36px;background:var(--blue-wash);text-align:center;padding:10px;font-family:var(--pixel);font-size:20px;color:var(--blue);letter-spacing:2px}
+  .page{padding:24px 0 80px}
+  .page h3{font-family:var(--pixel);font-weight:400;font-size:30px;margin-bottom:8px}
+  .page .sub{color:var(--muted);margin-bottom:34px;max-width:640px}
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+  .card{background:var(--card);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:12px;padding:26px;position:relative}
+  .card p+p{margin-top:14px}
+  .card h4{font-size:18px;margin-bottom:6px}
+  .kicker{font-family:var(--mono);font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:block}
+  .facts{list-style:none;display:grid;gap:14px}
+  .facts li{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:14.5px}
+  .facts b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--muted);text-transform:uppercase;padding-top:2px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pill{font-size:13px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+  .pill.blue{background:var(--blue-wash);border-color:transparent;color:#3a47a8}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card .screws::before,.card .screws::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#c8cbe0;top:12px}
+  .card .screws::before{left:12px}.card .screws::after{right:12px}
+
+  /* progress bar */
+  .wip{margin-top:20px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .wip-top{display:flex;justify-content:space-between;margin-bottom:6px}
+  .bar{height:18px;border:2px solid var(--ink);padding:2px;background:#fff;display:flex;gap:2px}
+  .bar i{flex:1;background:var(--blue);opacity:0;animation:fill .2s forwards}
+  @keyframes fill{to{opacity:1}}
+  .bar i.empty{background:transparent}
+  .bar i.pulse{animation:fill .2s forwards, pulse 1s steps(1) infinite 2s}
+  @keyframes pulse{50%{background:transparent}}
+
+  /* interview */
+  .video{aspect-ratio:16/9;width:100%;border-radius:10px;border:1px solid var(--line);background:
+      repeating-linear-gradient(0deg,#e9ecfb 0 2px,#f1f3fd 2px 4px);display:flex;align-items:center;justify-content:center;
+      flex-direction:column;gap:10px;color:var(--blue);font-family:var(--pixel);font-size:20px;text-align:center;padding:20px}
+  .video small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .video iframe{width:100%;height:100%;border:0;border-radius:10px}
+  .qgroup{margin-top:22px}
+  .qgroup h5{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+  .qgroup ol{counter-reset:q;list-style:none;display:grid;gap:10px}
+  .qgroup li{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:15px}
+  .qgroup li::before{counter-increment:q;content:"Q" attr(data-n);font-family:var(--pixel);font-size:13px;color:var(--blue);padding-top:2px}
+
+  /* cv */
+  .cv-view{height:78vh;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .cv-view object{width:100%;height:100%}
+  .cv-fallback{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted);text-align:center;padding:30px}
+
+  /* contact */
+  .contact-list{display:grid;gap:14px;max-width:560px}
+  .contact-list a{display:flex;align-items:center;gap:16px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;
+                  text-decoration:none;color:var(--ink);transition:transform .15s, box-shadow .15s}
+  .contact-list a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--blue)}
+  .contact-list svg{width:22px;height:22px;color:var(--blue)}
+  .contact-list span{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:auto}
+
+  footer{position:relative;z-index:1;text-align:center;padding:30px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;min-height:auto;gap:40px}
+    .photo-zone{order:-1;width:min(280px,80%)}
+    .about-grid,.grid2{grid-template-columns:1fr}
+    .logo{display:none}
+    nav a{padding:8px 11px}
+    nav a .lbl{display:none}
+    nav a svg{width:18px;height:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .bar i{opacity:1}
+  }
+</style>
+</head>
+<body>
+<canvas id="dither" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#about">a.murphy</a>
+  <nav aria-label="Main">
+    <a href="#about" data-tab="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">About</span></a>
+    <a href="#research" data-tab="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span class="lbl">Research</span></a>
+    <a href="#interviews" data-tab="interviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><span class="lbl">Interviews</span></a>
+    <a href="#cv" data-tab="cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span class="lbl">CV</span></a>
+    <a href="#contact" data-tab="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="lbl">Contact</span></a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= ABOUT ================= -->
+  <section class="tab" id="tab-about">
+    <div class="hero">
+      <div>
+        <span class="tag">applying to M.S. programs · Fall 2027</span>
+        <h1 class="type" id="t1" aria-label="Hi, I'm Abby."></h1>
+        <h2 class="type" id="t2" aria-live="polite"></h2>
+        <p class="lede">Computer Engineering senior at the University of Michigan. I'm interested in computer architecture, especially processor microarchitecture and performance, and I'd like to help design future processors.</p>
+        <div class="meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Ann Arbor, MI</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>B.S.E. Computer Engineering · May 2027</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="resume.pdf" download="Abigail_Murphy_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download Resume</a>
+          <a class="btn ghost" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Get in touch</a>
+        </div>
+        <div class="social">
+          <span>Find me:</span>
+          <a href="https://github.com/abigailmur" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="https://www.linkedin.com/in/abigail-murphy-1537522b5" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="mailto:abigaimu@umich.edu" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="photo-zone">
+        <!-- dotted rings, like the inspiration's bubbly dotted lines -->
+        <svg class="dot-ring" style="top:-60px;right:-70px;width:200px" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#16161d" stroke-width="3" stroke-dasharray="0 9" stroke-linecap="round"/><circle cx="150" cy="160" r="26" fill="none" stroke="#16161d" stroke-width="3" stroke-dasharray="0 8" stroke-linecap="round"/></svg>
+        <svg class="dot-ring" style="bottom:-50px;left:-70px;width:170px" viewBox="0 0 170 170"><circle cx="85" cy="85" r="60" fill="none" stroke="#5b6bd6" stroke-width="3.5" stroke-dasharray="0 8" stroke-linecap="round"/><circle cx="35" cy="40" r="18" fill="none" stroke="#5b6bd6" stroke-width="3" stroke-dasharray="0 7" stroke-linecap="round"/></svg>
+        <canvas class="pixel-block" id="pix1" width="14" height="14" style="top:-34px;left:-30px;width:112px;height:112px"></canvas>
+        <canvas class="pixel-block" id="pix2" width="10" height="10" style="bottom:40px;right:-38px;width:80px;height:80px"></canvas>
+        <figure class="frame">
+          <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+          <img src="photo.jpg" alt="Photo of Abigail Murphy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="ph">AM<small>add photo.jpg</small></div>
+          <figcaption>abigail_murphy.jpg</figcaption>
+        </figure>
+        <span class="chip-label" style="top:18px;left:-24px">&gt; umich_ce</span>
+      </div>
+    </div>
+
+    <div class="band">ABOUT ME</div>
+    <div class="about-grid page" style="padding-top:0">
+      <div class="card">
+        <span class="kicker">// hello world</span>
+        <p>I'm a senior studying Computer Engineering at the University of Michigan, graduating in May 2027. I'm interested in computer architecture, especially processor microarchitecture and performance, and I'd like to work on the design of future processors, starting with RTL and performance modeling.</p>
+        <p>I've done undergraduate research with a PhD student in Prof. Ronald Dreslinski's group on branch history compression, and I'm currently working on a RowHammer security project in simulation using gem5, HammerSim, and Hammulator.</p>
+        <p>I'm applying to master's programs in computer architecture and VLSI for Fall 2027.</p>
+        <p>Outside of engineering, you'll find me hiking, climbing, drawing, or planning my next trip.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">// quick facts</span>
+        <ul class="facts">
+          <li><b>School</b>University of Michigan</li>
+          <li><b>Degree</b>B.S.E. Computer Engineering, May 2027</li>
+          <li><b>Next</b>M.S. in computer architecture / VLSI, Fall 2027</li>
+          <li><b>Interests</b><div class="pills"><span class="pill blue">microarchitecture</span><span class="pill blue">performance</span><span class="pill blue">RTL design</span><span class="pill blue">memory systems</span></div></li>
+          <li><b>Tools</b><div class="pills"><span class="pill">gem5</span><span class="pill">HammerSim</span><span class="pill">Hammulator</span><span class="pill">SystemVerilog</span></div></li>
+          <li><b>Off-hours</b><div class="pills"><span class="pill">hiking</span><span class="pill">climbing</span><span class="pill">drawing</span><span class="pill">travel</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="tab page" id="tab-research">
+    <h3>Research</h3>
+    <p class="sub">What I'm working on in computer architecture.</p>
+    <div class="grid2">
+      <article class="card">
+        <span class="screws"></span>
+        <span class="kicker">Undergraduate research</span>
+        <h4>Branch History Compression</h4>
+        <p>Undergraduate research with a PhD student in Prof. Ronald Dreslinski's group at the University of Michigan, exploring ways to compress branch history information used in branch prediction.</p>
+        <div class="pills" style="margin-top:16px"><span class="pill blue">branch prediction</span><span class="pill blue">microarchitecture</span><span class="pill">CBP-NG</span><span class="pill">ChampSim</span></div>
+        <div class="wip" aria-label="Work in progress">
+          <div class="wip-top"><span>&gt; compressing…</span><span>work in progress</span></div>
+          <div class="bar" id="bar2"></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="screws"></span>
+        <span class="kicker">EECS 573 · Microarchitecture</span>
+        <h4>RowHammer Security in Simulation</h4>
+        <p>A team project evaluating DRAM RowHammer behavior and defenses in simulation with gem5, HammerSim, and Hammulator. More details coming once we have results.</p>
+        <div class="pills" style="margin-top:16px"><span class="pill blue">DRAM</span><span class="pill blue">hardware security</span><span class="pill">gem5</span><span class="pill">HammerSim</span><span class="pill">Hammulator</span></div>
+        <div class="wip" aria-label="Work in progress">
+          <div class="wip-top"><span>&gt; simulating…</span><span id="wip-pct">work in progress</span></div>
+          <div class="bar" id="bar"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= INTERVIEWS ================= -->
+  <section class="tab page" id="tab-interviews">
+    <h3>Interviews</h3>
+    <p class="sub">Conversations with people shaping computer architecture.</p>
+    <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+      <div>
+        <div class="video" id="video">
+          ▶ coming soon
+          <small>to be posted on Prof. Onur Mutlu's YouTube channel</small>
+          <!-- When the video is live, replace the contents of this div with:
+               <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Interview with Prof. Onur Mutlu" allowfullscreen></iframe> -->
+        </div>
+      </div>
+      <article class="card">
+        <span class="kicker">Interview · 2026</span>
+        <h4>A Conversation with Prof. Onur Mutlu</h4>
+        <p style="color:var(--muted);font-size:14px">Interviewed by Abigail Murphy &amp; Matteo Greco</p>
+        <p>We talked with Prof. Mutlu about RowHammer, from its discovery to the challenges still open in defending against it. We also covered where computer architecture is headed, including processing-in-memory and what's slowing its adoption, and his advice on choosing research problems and deciding between industry and academia.</p>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <span class="kicker">// the questions</span>
+      <div class="grid2">
+        <div>
+          <div class="qgroup"><h5>RowHammer</h5><ol>
+            <li data-n="1">When you first identified RowHammer, did you expect it to become such a big problem? Has your view of it changed since?</li>
+            <li data-n="2">As students working on a RowHammer research project, where do you think the most uncharted opportunities are right now?</li>
+            <li data-n="3">What do you see as the biggest remaining challenges in defending against RowHammer, and why have they been so hard to solve?</li>
+          </ol></div>
+          <div class="qgroup"><h5>The field</h5><ol>
+            <li data-n="4">What developments in computer architecture are you focused on most, and what will change the landscape over the next decade?</li>
+            <li data-n="5">Industry has been slow to adopt processing in/near memory. What are the major barriers to its widespread adoption?</li>
+          </ol></div>
+        </div>
+        <div>
+          <div class="qgroup"><h5>Advice</h5><ol>
+            <li data-n="6">What makes a research problem worth pursuing? How do you tell a good idea from one that's just interesting?</li>
+            <li data-n="7">What do you wish you'd known when starting out in computer engineering, and how should students choose between industry and academia?</li>
+          </ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CV ================= -->
+  <section class="tab page" id="tab-cv">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px">
+      <div><h3>CV</h3><p class="sub" style="margin-bottom:0">My resume, viewable here or as a download.</p></div>
+      <a class="btn primary" href="resume.pdf" download="Abigail_Murphy_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</a>
+    </div>
+    <div class="cv-view">
+      <object data="resume.pdf#view=FitH" type="application/pdf">
+        <div class="cv-fallback">
+          <span style="font-family:var(--pixel);font-size:22px;color:var(--blue)">resume.pdf</span>
+          Your browser can't preview the PDF here, but you can open or download it.
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Open resume</a>
+        </div>
+      </object>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="tab page" id="tab-contact">
+    <h3>Contact</h3>
+    <p class="sub">I'm always happy to talk about computer architecture, research, or opportunities. Feel free to reach out.</p>
+    <div class="contact-list">
+      <a href="mailto:abigaimu@umich.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>UMich email<span>abigaimu@umich.edu</span></a>
+      <a href="mailto:agmurph2005@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Personal email<span>agmurph2005@gmail.com</span></a>
+      <a href="https://github.com/abigailmur" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub<span>@abigailmur</span></a>
+      <a href="https://www.linkedin.com/in/abigail-murphy-1537522b5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span>Abigail Murphy</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Abigail Murphy · built with care in Ann Arbor</footer>
+
+<script>
+/* ---------- tabs (hash-based, so you can link straight to #interviews) ---------- */
+const tabs = ['about','research','interviews','cv','contact'];
+function show(){
+  const h = (location.hash || '#about').slice(1);
+  const id = tabs.includes(h) ? h : 'about';
+  tabs.forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active', t===id);
+  });
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active', a.dataset.tab===id));
+  if(id==='research') buildBar();
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange', show);
+
+/* ---------- typing effect ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const caret = () => { const c=document.createElement('span'); c.className='caret'; return c; };
+async function typeInto(el, text, speed=85){
+  el.textContent=''; const t=document.createTextNode(''); el.append(t, caret());
+  for(const ch of text){ t.data += ch; await sleep(reduce?0:speed + Math.random()*40); }
+  return el;
+}
+async function erase(el, speed=40){
+  const t = el.firstChild;
+  while(t.data.length){ t.data = t.data.slice(0,-1); await sleep(speed); }
+}
+(async()=>{
+  const t1=document.getElementById('t1'), t2=document.getElementById('t2');
+  await typeInto(t1, "Hi, I'm Abby.", 95);
+  t1.querySelector('.caret').remove();
+  const roles = ["Computer Engineer @ UMich", "Computer Architecture Nerd", "Future Processor Designer", "RowHammer Researcher"];
+  let i=0;
+  await typeInto(t2, roles[0], 60);
+  if(reduce) return;
+  while(true){
+    await sleep(2200); await erase(t2); i=(i+1)%roles.length;
+    await typeInto(t2, roles[i], 60);
+  }
+})();
+
+/* ---------- WIP progress bar ---------- */
+let built=false;
+function buildBar(){
+  if(built) return; built=true;
+  [['bar',11],['bar2',13]].forEach(([id,filled])=>{
+    const bar=document.getElementById(id), total=20;
+    for(let k=0;k<total;k++){
+      const i=document.createElement('i');
+      if(k<filled){ i.style.animationDelay=(k*90)+'ms'; if(k===filled-1) i.className='pulse'; }
+      else i.className='empty';
+      bar.append(i);
+    }
+  });
+}
+
+/* ---------- pixel blocks next to the photo ---------- */
+function pixels(id, density){
+  const c=document.getElementById(id), x=c.getContext('2d');
+  const cols=['#5b6bd6','#a9b3ee','#16161d','#e6e9fb'];
+  for(let a=0;a<c.width;a++) for(let b=0;b<c.height;b++){
+    if(Math.random()<density){ x.fillStyle=cols[Math.floor(Math.random()*cols.length)]; x.fillRect(a,b,1,1); }
+  }
+}
+pixels('pix1',.42); pixels('pix2',.35);
+
+/* ---------- dithered blue dot field in the corners (the "cyber" texture) ---------- */
+function dither(){
+  const c=document.getElementById('dither'), x=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1, W=innerWidth, H=innerHeight;
+  c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; x.scale(dpr,dpr);
+  const step=7, seeds=[[0,0,Math.min(W,H)*.55],[W,H,Math.min(W,H)*.5]];
+  for(let px=0;px<W;px+=step) for(let py=0;py<H;py+=step){
+    let p=0;
+    for(const [sx,sy,r] of seeds){ const d=Math.hypot(px-sx,py-sy); p=Math.max(p, 1-d/r); }
+    if(p>0 && Math.random()<p*p*.9){
+      x.fillStyle = Math.random()<.12 ? '#5b6bd6' : '#a9b3ee';
+      x.globalAlpha = .35 + p*.45;
+      const s = p>.75 ? 4 : 3;
+      x.fillRect(px,py,s,s);
+    }
+  }
+}
+dither(); let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(dither,200)});
+
+show();
+</script>
+</body>
+</html>
